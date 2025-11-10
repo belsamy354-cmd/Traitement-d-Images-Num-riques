@@ -3,10 +3,10 @@
  * Filtre Super Pixel
  **/
 
+
 #include <cmath>
 #include <iostream>
 #include <vector>
-#include <stdexcept>
 #include <iostream>
 #include <fstream>
 using namespace std;
@@ -16,6 +16,7 @@ using namespace std;
 #include "ppm.hpp"
 #include "gris-couleurs.hpp"
 #include "image-test.hpp"
+
 
 void distancePointsTest() {
 
@@ -96,7 +97,7 @@ int main(){
 
 
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("code non implanté ligne 98");
+    throw runtime_error("code non implanté ligne 99");
 
 }
 

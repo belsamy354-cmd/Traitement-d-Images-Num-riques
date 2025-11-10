@@ -4,7 +4,6 @@
  **/
 
 #include <iostream>
-#include <stdexcept>
 using namespace std;
 #include "pgm.hpp"
 #include "sobel.hpp"
@@ -12,11 +11,11 @@ using namespace std;
 
 void sobelTest() {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction sobelTest non implantée ligne 15");
+    throw runtime_error("Fonction sobelTest non implantée ligne 14");
 }
 
 int main(){
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction main non implantée ligne 20");
+    throw runtime_error("Fonction main non implantée ligne 19");
 }
 

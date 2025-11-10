@@ -4,7 +4,6 @@
  **/
 #include <cmath>
 #include <vector>
-#include <stdexcept>
 #include <iostream>
 #include <fstream>
 using namespace std;
@@ -34,7 +33,7 @@ ImageGris imgGrisTest = {
  **/
 ImageGris lirePGM(string source) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction lirePGM non implantée ligne 37");
+    throw runtime_error("Fonction lirePGM non implantée ligne 36");
 }
 
 
@@ -45,7 +44,7 @@ ImageGris lirePGM(string source) {
  **/
 void ecrirePGM(ImageGris img, string cible) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction ecrirePGM non implantée ligne 48");
+    throw runtime_error("Fonction ecrirePGM non implantée ligne 47");
 }
 
 
@@ -90,7 +89,7 @@ bool ImageGrisEgal(ImageGris a, ImageGris b, float precision) {
  **/
 ImageGris intensiteH(ImageGris img) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction intensiteH non implantée ligne 93");
+    throw runtime_error("Fonction intensiteH non implantée ligne 92");
 }
 
 
@@ -102,7 +101,7 @@ ImageGris intensiteH(ImageGris img) {
  **/
 ImageGris intensiteV(ImageGris img) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction intensiteV non implantée ligne 105");
+    throw runtime_error("Fonction intensiteV non implantée ligne 104");
 }
 
 
@@ -114,7 +113,7 @@ ImageGris intensiteV(ImageGris img) {
  **/
 ImageGris intensite(ImageGris img) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction intensite non implantée ligne 117");
+    throw runtime_error("Fonction intensite non implantée ligne 116");
 }
 
 

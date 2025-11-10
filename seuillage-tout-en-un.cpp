@@ -6,7 +6,6 @@
 #include <cmath>
 #include <iostream>
 #include <vector>
-#include <stdexcept>
 #include <iostream>
 #include <fstream>
 using namespace std;
@@ -42,7 +41,7 @@ ImageGris imgGrisRenorm = {
  **/
 ImageGris intensite(ImageGris img) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction intensite non implantée ligne 45");
+    throw runtime_error("Fonction intensite non implantée ligne 44");
 }
 
 
@@ -52,7 +51,7 @@ ImageGris intensite(ImageGris img) {
  **/
 ImageGris lirePGM(string source) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction lirePGM non implantée ligne 55");
+    throw runtime_error("Fonction lirePGM non implantée ligne 54");
 }
 
 
@@ -63,7 +62,7 @@ ImageGris lirePGM(string source) {
  **/
 void ecrirePGM(ImageGris img, string cible) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction ecrirePGM non implantée ligne 66");
+    throw runtime_error("Fonction ecrirePGM non implantée ligne 65");
 }
 
 /** Teste si deux images en teintes de gris sont égales modulo imprécision numérique
@@ -102,7 +101,7 @@ bool ImageGrisEgal(ImageGris a, ImageGris b, float precision) {
  **/
 ImageGris renormalise(ImageGris img) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction renormalise non implantée ligne 105");
+    throw runtime_error("Fonction renormalise non implantée ligne 104");
 }
 
 void renormaliseTest() {
@@ -128,7 +127,7 @@ void renormaliseTest() {
  **/
 ImageGris seuillage(ImageGris img, int seuil) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction seuillage non implantée ligne 131");
+    throw runtime_error("Fonction seuillage non implantée ligne 130");
 }
 
 /// BEGIN doubleSeuillage
@@ -143,7 +142,7 @@ ImageGris seuillage(ImageGris img, int seuil) {
  **/
 ImageGris doubleSeuillage(ImageGris imgIntensite, ImageGris imgContour, int seuil) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction doubleSeuillage non implantée ligne 146");
+    throw runtime_error("Fonction doubleSeuillage non implantée ligne 145");
 }
 
 /// BEGIN doubleSeuillageIteratif
@@ -157,7 +156,7 @@ ImageGris doubleSeuillage(ImageGris imgIntensite, ImageGris imgContour, int seui
  **/
 ImageGris doubleSeuillage(ImageGris imgIntensite, int seuilFort, int seuilFaible, int nbAmeliorations) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction doubleSeuillage non implantée ligne 160");
+    throw runtime_error("Fonction doubleSeuillage non implantée ligne 159");
 }
 
 
@@ -195,7 +194,7 @@ void seuillageTest() {
 
 
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("code non implanté ligne 198");
+    throw runtime_error("code non implanté ligne 197");
 
 }
 
@@ -219,7 +218,7 @@ int main(){
     // Ajouter les appels aux fonctions de test nécessaire
 
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("code non implanté ligne 221");
+    throw runtime_error("code non implanté ligne 220");
 
 
     return 0;

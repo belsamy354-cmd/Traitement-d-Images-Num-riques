@@ -147,12 +147,12 @@ Testez votre fonction avec la fonction de test proposée.
 
 +++ {"deletable": false, "editable": false, "grade_id": "cell-7e7b9c077bf03097"}
 
-::::{admonition} Exercice 3.3 (\*\*) Seuillage de l'intensité 
+::::{admonition} Exercice 3.3 (\*\*) Seuillage de l'intensité
 
 Vous allez remarquer que l'on détecte beaucoup de contours. Il serait bon
 de ne garder que ceux qui semblent correspondre aux contours des objets.
 Les pixels avec une forte réponse au filtre de Sobel corrèlent bien
-avec les pixels des contours. 
+avec les pixels des contours.
 
 Implanter la fonction `seuillage` dans [seuillage-tout-en-un.cpp](seuillage-tout-en-un.cpp)
 
@@ -164,7 +164,7 @@ Notamment, proposer plusieurs valeurs de seuil pour les images indiquées.
 
 +++ {"deletable": false, "editable": false, "grade_id": "cell-6fa1db13b31c8259"}
 
-## Double seuillage de l'intensité du gradient 
+## Double seuillage de l'intensité du gradient
 
 Même en réglant manuellement le seuil, des pixels peuvent être
 indûment considérés comme des contours. Une façon de diminuer ce
@@ -174,7 +174,7 @@ garder que les pixels connectés aux graines.
 
 +++ {"deletable": false, "editable": false, "grade_id": "cell-6ee14ee3b6b2d96c"}
 
-::::{admonition} Exercice 3.4 (\*\*\*) Croissance du contour de 1 pas 
+::::{admonition} Exercice 3.4 (\*\*\*) Croissance du contour de 1 pas
 
 Implantez la première fonction `doubleSeuillage` "Filtre de double seuillage"
 dans [seuillage-tout-en-un.cpp](seuillage-tout-en-un.cpp) qui prend en argument une image d'intensité `imgIntensite`
@@ -192,9 +192,9 @@ vos résultats et proposer des paramètres pour les exemples indiqués.
 
 +++ {"deletable": false, "editable": false, "grade_id": "cell-7230a0e7ccdbe367"}
 
-::::{admonition} Exercice 3.5 (\*\*\*) Croissance du contour de plusieurs pas et visualisation 
+::::{admonition} Exercice 3.5 (\*\*\*) Croissance du contour de plusieurs pas et visualisation
 
-Implantez la deuxième fonction fonction `doubleSeuillage` «Filtre de
+Implantez la deuxième fonction `doubleSeuillage` «Filtre de
 double seuillage iteratif» dans
 [seuillage-tout-en-un.cpp](seuillage-tout-en-un.cpp) qui prend en
 argument une image `img` et qui renvoie une image dans laquelle un
@@ -202,7 +202,10 @@ pixel est à 0 si et seulement si il a dans l'image une intensité
 supérieure à `seuilFort`, ou bien une intensité supérieure à
 `seuilFaible` tout en étant connecté à un pixel d'intensité supérieure
 à `seuilFort` par un chemin de taille inférieure à `nbAmelioration`
-(255 sinon).
+(255 sinon). (Remarque : les deux fonctions `doubleSeuillage` ont le
+même nom mais prennent des arguments différents ce qui est acceptable en
+C++ : le compilateur choisit la fonction à exécuter en fonction des
+arguments).
 
 :::{hint} Indication
 

@@ -5,7 +5,6 @@
 #include <iostream>
 #include <fstream>
 #include <vector>
-#include <stdexcept>
 using namespace std;
 
 /// BEGIN ImageNB
@@ -21,7 +20,7 @@ typedef vector<vector<int> > ImageNB;
  **/
 ImageNB lirePBM(string source) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction lirePBM non implantée ligne 24");
+    throw runtime_error("Fonction lirePBM non implantée ligne 23");
 }
 
 /// BEGIN ecrirePBM
@@ -32,7 +31,7 @@ ImageNB lirePBM(string source) {
  **/
 void ecrirePBM(ImageNB img, string cible) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction ecrirePBM non implantée ligne 35");
+    throw runtime_error("Fonction ecrirePBM non implantée ligne 34");
 }
 
 
@@ -43,7 +42,7 @@ void ecrirePBM(ImageNB img, string cible) {
  **/
 void affichePBM(ImageNB img) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction affichePBM non implantée ligne 46");
+    throw runtime_error("Fonction affichePBM non implantée ligne 45");
 }
 
 /// BEGIN inversePBM
@@ -54,7 +53,7 @@ void affichePBM(ImageNB img) {
  **/
 ImageNB inversePBM(ImageNB img) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction inversePBM non implantée ligne 57");
+    throw runtime_error("Fonction inversePBM non implantée ligne 56");
 }
 
 void testLirePBM(){
@@ -69,7 +68,7 @@ int main(){
     testLirePBM();
 
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("code non implanté ligne 72");
+    throw runtime_error("code non implanté ligne 71");
 
     return 0;
 }

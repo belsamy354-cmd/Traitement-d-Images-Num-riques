@@ -5,7 +5,6 @@
 #include <iostream>
 #include <fstream>
 #include <vector>
-#include <stdexcept>
 using namespace std;
 
 /// BEGIN ImageGris
@@ -22,7 +21,7 @@ typedef vector<vector<double> > ImageGris;
  **/
 ImageGris lirePGM(string source) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction lirePGM non implantée ligne 25");
+    throw runtime_error("Fonction lirePGM non implantée ligne 24");
 }
 
 /// BEGIN ecrirePGM
@@ -33,7 +32,7 @@ ImageGris lirePGM(string source) {
  **/
 void ecrirePGM(ImageGris img, string cible) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction ecrirePGM non implantée ligne 36");
+    throw runtime_error("Fonction ecrirePGM non implantée ligne 35");
 }
 
 /** Construit une image cliché d'une image en niveau de gris
@@ -42,7 +41,7 @@ void ecrirePGM(ImageGris img, string cible) {
  **/
 ImageGris inversePGM(ImageGris img) {
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction inversePGM non implantée ligne 45");
+    throw runtime_error("Fonction inversePGM non implantée ligne 44");
 }
 
 void lirePGMTest(){
