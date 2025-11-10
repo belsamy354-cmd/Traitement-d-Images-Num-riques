@@ -42,10 +42,10 @@ TIN: TIN.o pgm.o ppm.o sobel.o seuillage.o gris-couleurs.o superpixel.o
 	$(CXX) -c $< $(CXXFLAGS)
 
 %.ppm: %.jpg
-	convert -compress None -strip $< $@
+	magick -compress None $< $@
 
 %.pgm: %.jpg
-	convert -compress None -strip $< $@
+	magick -compress None $< $@
 
 clean:
 	rm -rf *.o $(TESTS) $(PROGS) $(TEST_DIR:%=%/*.*) *.log *.aux
