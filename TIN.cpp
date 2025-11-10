@@ -50,16 +50,8 @@ int main(int argc, char** argv) {
             cout << "Missing argument" << endl;
             break;
         case 'h':
-            cout << "Usage: [-g | -s | -e | -p] -c SOURCE -o CIBLE" << endl << endl;
-            cout << "-g: Niveaux de gris" << endl;
-            cout << "-e: Filtre de Sobel" << endl;
-            cout << "-s: Seuillage" << endl;
-            cout << "-d: Double seuillage" << endl;
-            cout << "-p: Superpixel" << endl << endl;
-            return 0;
-            break;
         case '?':
-            cout << "Usage: [-g | -s | -e | -p] -c SOURCE -o CIBLE" << endl << endl;
+            cout << "Usage: [-g | -s | -e | -p] SOURCE CIBLE" << endl << endl;
             cout << "-g: Niveaux de gris" << endl;
             cout << "-e: Filtre de Sobel" << endl;
             cout << "-s: Seuillage" << endl;
