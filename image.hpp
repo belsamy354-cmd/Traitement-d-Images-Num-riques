@@ -11,7 +11,6 @@ using namespace std;
 // Ecrire votre code ici
 
 
-/// BEGIN Couleur
 /** Structure de donnees pour representer un pixel en couleur **/
 struct Couleur {
     /** Intensite de rouge **/
@@ -21,12 +20,9 @@ struct Couleur {
     /** Intensite de bleu **/
     double b;
 };
-/// END Couleur
 
-/// BEGIN Image
 /** Structure de donnees pour representer une image **/
 typedef vector<vector<Couleur> > Image;
-/// END Image
 
 #endif
 
