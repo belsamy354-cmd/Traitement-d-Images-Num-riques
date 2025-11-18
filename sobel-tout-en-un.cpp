@@ -32,8 +32,45 @@ ImageGris imgGrisTest = {
  * @return une image en teintes de gris
  **/
 ImageGris lirePGM(string source) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction lirePGM non implantée ligne 36");
+     ImageGris img;
+    ifstream pgm;
+    pgm.open(source);
+    while (pgm.peek() == '#') {  // peek() regarde le prochain caractère
+    string ligne;
+    getline(pgm, ligne);     // lit et ignore la ligne entière
+}
+    if (not pgm)
+        throw runtime_error("Fichier non trouve: "+source);
+    string type;
+    int width;
+    int height;
+    int valeur_max;
+    int k;
+    pgm>>type;
+    pgm>>width;
+    pgm>>height;
+    pgm>>valeur_max;
+
+    if(type!="P2")
+         throw runtime_error("Fichier n' est pas de type pgm: "+source);
+        
+       
+        
+    
+    img.resize(height);
+    for(int i=0;i<height;i++){
+        for(int j=0;j<width;j++){
+            if(!(pgm>>k)){
+                throw runtime_error("impossible de lire "+source);
+            }
+            if (k < 0 || k > valeur_max)
+                throw runtime_error("Valeur de pixel invalide à " + to_string(i) + "," +to_string(j) + " dans " + source);
+                    
+            img[i].push_back(((int)k));
+        }
+    }
+     pgm.close();   
+    return img;
 }
 
 
@@ -43,8 +80,22 @@ ImageGris lirePGM(string source) {
  * @param cible le nom d'un fichier PGM
  **/
 void ecrirePGM(ImageGris img, string cible) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction ecrirePGM non implantée ligne 47");
+    ofstream flux;
+    flux.open(cible);
+    flux<<"P2"<<endl;
+    flux<<img[0].size()<<" "<<img.size()<<endl;
+    flux<<255<<endl;
+    for(int i=0;i<img.size();i++){
+        for(int j=0;j<img[i].size();j++){
+            int val = int(img[i][j]);
+            if(val > 255) val = 255;
+            if(val < 0) val = 0;
+            flux << val << " ";
+        }
+        flux<<endl;
+    }
+    flux.close();
+    
 }
 
 
@@ -88,8 +139,15 @@ bool ImageGrisEgal(ImageGris a, ImageGris b, float precision) {
  * @return une image en teintes de gris de l'intensite horizontale de img
  **/
 ImageGris intensiteH(ImageGris img) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction intensiteH non implantée ligne 92");
+    ImageGris res(img.size(), vector<double>(img[0].size(), 0));
+   for(int i =1;i<img.size()-1;i++){
+       for(int j=1;j<img[i].size()-1;j++){
+          res[i][j]= img[i-1][j-1] + 2*img[i][j-1] + img[i+1][j-1]
+- img[i-1][j+1] - 2*img[i][j+1] - img[i+1][j+1];
+       }
+       
+   }
+    return res;
 }
 
 
@@ -100,8 +158,15 @@ ImageGris intensiteH(ImageGris img) {
  * @return une image en teintes de gris de l'intensite verticale de img
  **/
 ImageGris intensiteV(ImageGris img) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction intensiteV non implantée ligne 104");
+    ImageGris res(img.size(), vector<double>(img[0].size(), 0));
+    for(int i =1;i<img.size()-1;i++){
+       for(int j=1;j<img[i].size()-1;j++){
+          res[i][j]=img[i-1][j-1] + 2*img[i-1][j] + img[i-1][j+1]
+- img[i+1][j-1] - 2*img[i+1][j] - img[i+1][j+1];
+       }
+       
+   }
+    return res;
 }
 
 
@@ -112,8 +177,18 @@ ImageGris intensiteV(ImageGris img) {
  * @return une image en teintes de gris de l'intensite de img
  **/
 ImageGris intensite(ImageGris img) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction intensite non implantée ligne 116");
+   int height=img.size();
+    int width=img[0].size();
+    ImageGris H=intensiteH(img);
+    ImageGris V=intensiteV(img);
+    ImageGris res(height, vector<double>(width, 0));
+    for(int i =1;i<img.size()-1;i++){
+       for(int j=1;j<img[i].size()-1;j++){
+          res[i][j]=sqrt(H[i][j]*H[i][j]+V[i][j]*V[i][j]);
+       }
+       
+   }
+    return res;
 }
 
 

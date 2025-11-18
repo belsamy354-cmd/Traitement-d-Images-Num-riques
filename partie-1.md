@@ -176,5 +176,98 @@ Ouvrez le fichier [rapport.md](rapport.md) et complétez ce qui correspond à la
 **Bravo ! Avec ces premiers exercices, vous avez compris la base de la lecture / écriture d'images au format text** Vous pouvez passer à la [Partie 2](partie-2.md)
 
 ```{code-cell} ipython3
+1. Objectif
 
+L’objectif de cette 1 partie était de :
+
+Lire des images binaires au format PBM (P1).
+
+Manipuler les images (inversion noir/blanc).
+
+Afficher et sauvegarder les images inversées.
+
+Vérifier que les images produites sont conformes aux images de correction.
+
+Ce TP nous a permis de mettre en pratique les notions vues en cours sur :
+
+Les flux d’entrée/sortie (ifstream, ofstream).
+
+La manipulation de tableaux dynamiques (vector<vector<int>>).
+
+Les boucles for classiques et avec auto.
+
+La gestion des exceptions en C++ (throw, runtime_error).
+
+2. Méthodologie
+2.1 Lecture de fichiers PBM
+
+Nous avons implémenté la fonction lirePBM(string source) qui :
+
+Ouvre le fichier PBM.
+
+Vérifie que le fichier est accessible (exception si non trouvé).
+
+Lit l’en-tête (P1, largeur, hauteur).
+
+Stocke les pixels dans un tableau ImageNB (vector<vector<int>>).
+
+Vérifie que chaque pixel est 0 ou 1.
+
+2.2 Affichage des images
+
+La fonction affichePBM(ImageNB img) parcourt le tableau et affiche :
+
+@ pour les pixels 1
+
+(espace) pour les pixels 0.
+
+Utilisation des boucles for classiques pour parcourir les lignes et colonnes.
+
+2.3 Inversion des images
+
+La fonction inversePBM(ImageNB img) inverse les pixels : 0 → 1 et 1 → 0.
+
+Implémentation avec deux variantes vues en cours :
+
+Boucle classique avec indices i et j.
+
+Boucle avec auto& pour parcourir efficacement le tableau sans copie.
+
+2.4 Écriture dans un fichier
+
+La fonction ecrirePBM(ImageNB img, string cible) écrit :
+
+L’en-tête PBM (P1, largeur, hauteur).
+
+Les pixels ligne par ligne, séparés par des espaces.
+
+Vérification que le fichier peut être ouvert.
+
+3. Tests et résultats
+
+Toutes les images dans le dossier pbm/ ont été lues correctement.
+
+Les images inversées ont été sauvegardées dans pbm/output/.
+
+Comparaison avec les images dans pbm/correction/ : tous les tests réussis.
+
+Les fonctions ont été testées pour différents formats de dimensions, y compris les images rectangulaires.
+
+Les exceptions ont été gérées correctement si un fichier manquant ou un pixel invalide était détecté.
+
+4. Conclusion
+
+Ce TP nous a permis de mettre en pratique les notions étudiées en cours :
+
+Gestion des fichiers et flux (ifstream, ofstream).
+
+Manipulation de tableaux dynamiques (vector<vector<int>>).
+
+Boucles classiques et avec auto&.
+
+Gestion des erreurs et exceptions.
+
+Tous les tests fournis ont été réussis.
+
+Le code est robuste et peut gérer des fichiers PBM avec différentes dimensions.
 ```

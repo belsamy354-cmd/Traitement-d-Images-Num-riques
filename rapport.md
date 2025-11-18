@@ -165,6 +165,34 @@ im.resize((256*im.width // im.height, 256))  # affiche l'image avec une taille d
 
 ```
 
+```{code-cell} ipython3
+# affichage de l'image crée
+from open_ppm import open_ppm                # importe la commande open_ppm fournie
+im = open_ppm("sobel/Baboon.512.pgm")        # charge l'image
+im.resize((256*im.width // im.height, 256))  # affiche l'image avec une taille donnée
+```
+
+```{code-cell} ipython3
+# affichage de l'image crée
+from open_ppm import open_ppm                # importe la commande open_ppm fournie
+im = open_ppm("sobel/House.256.pgm")        # charge l'image
+im.resize((256*im.width // im.height, 256))  # affiche l'image avec une taille donnée
+```
+
+```{code-cell} ipython3
+# affichage de l'image crée
+from open_ppm import open_ppm                # importe la commande open_ppm fournie
+im = open_ppm("sobel/Billes.256.pgm")        # charge l'image
+im.resize((256*im.width // im.height, 256))  # affiche l'image avec une taille donnée
+```
+
+```{code-cell} ipython3
+# affichage de l'image crée
+from open_ppm import open_ppm                # importe la commande open_ppm fournie
+im = open_ppm("sobel/Embryos.512.pgm")        # charge l'image
+im.resize((256*im.width // im.height, 256))  # affiche l'image avec une taille donnée
+```
+
 ### Partie 4
 
 ```{code-cell} ipython3

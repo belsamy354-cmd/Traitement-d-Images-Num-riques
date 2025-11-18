@@ -15,8 +15,27 @@ using namespace std;
  * @param source le nom d'un fichier PBM
  **/
 void affichePBM(string source)  {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction affichePBM non implantée ligne 19");
+    ifstream flux;
+    flux.open(source);
+    int width;
+    int height;
+   string name;
+      int k;
+
+    flux>>name;
+    flux>>width;
+    flux>>height;
+
+    while(flux>>k){
+      if(k==0)
+          cout<<" ";
+      if(k==1)
+          cout<<"@";
+
+        
+    }
+    flux.close();
+    
 }
 
 /** Echange le noir et le blanc dans une image PBM
@@ -24,15 +43,47 @@ void affichePBM(string source)  {
  * @param cible le nom du nouveau fichier PMB créé
  **/
 void inversePBM(string source, string cible) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction inversePBM non implantée ligne 28");
+    ifstream out;
+    ofstream in;
+     string type;
+    int k;
+    int width;
+    int height;
+    out.open(source);
+    in.open(cible);
+
+    out>>type;
+    in<<type<<"\n";
+    out>>width;
+    out>>height;
+
+    in<<width<<" "<<height<<"\n";
+   
+
+    while(out>>k){
+                    if(k==0){
+                        k=1;
+                         in<<k<<" ";
+                    }
+                    else if(k==1){
+                        k=0;
+                        in<<k<<" ";
+                    }
+
+                
+            }    
+    
+    out.close();
+    in.close();
+
 }
+    
 
 
 int main(){
     cout << "Affichage du smiley " << endl;
     affichePBM("./images/smiley.pbm");
-    cout << "Fabrication du smiley inversé (vérifiez que le nouveau fichier a été créé dans le dossier pbm/smiley-inverse.pbm" << endl;
+    cout << "Fabrication du smiley inversé (vérifiez que le nouveau fichier a été créé      dans le dossier pbm/smiley-inverse.pbm" << endl;
     inversePBM("images/smiley.pbm","pbm/smiley-inverse.pbm");
     cout << "Affichage du smiley inversé" << endl;
     affichePBM("./pbm/smiley-inverse.pbm");

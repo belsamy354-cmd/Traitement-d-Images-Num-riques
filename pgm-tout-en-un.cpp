@@ -20,8 +20,46 @@ typedef vector<vector<double> > ImageGris;
  * @return une image en teintes de gris
  **/
 ImageGris lirePGM(string source) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction lirePGM non implantée ligne 24");
+    ImageGris img;
+    ifstream pgm;
+    pgm.open(source);
+    while (pgm.peek() == '#') {  // peek() regarde le prochain caractère
+    string ligne;
+    getline(pgm, ligne);     // lit et ignore la ligne entière
+}
+    if (not pgm)
+        throw runtime_error("Fichier non trouve: "+source);
+    string type;
+    int width;
+    int height;
+    int valeur_max;
+    int k;
+    pgm>>type;
+    pgm>>width;
+    pgm>>height;
+    pgm>>valeur_max;
+
+    if(type!="P2")
+         throw runtime_error("Fichier n' est pas de type pgm: "+source);
+        
+       
+        
+    
+    img.resize(height);
+    for(int i=0;i<height;i++){
+        for(int j=0;j<width;j++){
+            if(!(pgm>>k)){
+                throw runtime_error("impossible de lire "+source);
+            }
+            if (k < 0 || k > valeur_max)
+                throw runtime_error("Valeur de pixel invalide à " + to_string(i) + "," +to_string(j) + " dans " + source);
+                    
+            img[i].push_back(((int)k));
+        }
+    }
+     pgm.close();   
+    return img;
+        
 }
 
 /// BEGIN ecrirePGM
@@ -31,8 +69,19 @@ ImageGris lirePGM(string source) {
  * @param cible le nom d'un fichier PGM
  **/
 void ecrirePGM(ImageGris img, string cible) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction ecrirePGM non implantée ligne 35");
+    ofstream flux;
+    flux.open(cible);
+    flux<<"P2"<<endl;
+    flux<<img[0].size()<<" "<<img.size()<<endl;
+    flux<<255<<endl;
+    for(int i=0;i<img.size();i++){
+        for(int j=0;j<img[i].size();j++){
+            flux<<((int)img[i][j])<<" ";
+        }
+        flux<<endl;
+    }
+    flux.close();
+    
 }
 
 /** Construit une image cliché d'une image en niveau de gris
@@ -40,8 +89,12 @@ void ecrirePGM(ImageGris img, string cible) {
  * @return l'image cliché qui inverse les niveaux de gris
  **/
 ImageGris inversePGM(ImageGris img) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction inversePGM non implantée ligne 44");
+    for(int i =0;i<img.size();i++){
+        for(int j=0;j<img[i].size();j++){
+            img[i][j]=255-img[i][j];
+        }
+    }
+    return img;
 }
 
 void lirePGMTest(){

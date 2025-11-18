@@ -19,8 +19,35 @@ typedef vector<vector<int> > ImageNB;
  * @return une image binaire (0/1)
  **/
 ImageNB lirePBM(string source) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction lirePBM non implantée ligne 23");
+    ImageNB img;
+    ifstream PBM;
+    PBM.open(source);
+    if (not PBM)
+        throw runtime_error("Fichier non trouve: "+source);
+  string type;
+  int width;
+  int height;
+    int k;
+
+  PBM>>type;
+  PBM>>width;
+  PBM>>height;
+
+    img.resize(height); //Pour initialiser la taille du tableau
+    for(int i =0;i<height;i++){
+        for(int j=0;j<width;j++){
+          if (!(PBM >> k)) // si lecture échoue
+                throw runtime_error("Format PBM invalide dans: " + source);
+          if (k != 0 && k != 1)
+                throw runtime_error("Pixel invalide (doit être 0 ou 1) dans: " + source);
+
+            
+          img[i].push_back(k);   
+    }
+    
+    }
+    PBM.close();
+    return img;
 }
 
 /// BEGIN ecrirePBM
@@ -30,8 +57,22 @@ ImageNB lirePBM(string source) {
  * @param cible le nom d'un fichier PBM
  **/
 void ecrirePBM(ImageNB img, string cible) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction ecrirePBM non implantée ligne 34");
+    ofstream flux;
+    flux.open(cible);
+    flux<<"P1\n";
+    flux<<img[0].size()<<" "<<img.size()<<"\n";
+
+        for(int i =0;i<img.size();i++){
+        for(auto k:img[i]){
+           flux<<k<<" ";
+
+            
+            
+    }
+        flux<<endl;
+        
+        } 
+    flux.close();
 }
 
 
@@ -41,8 +82,14 @@ void ecrirePBM(ImageNB img, string cible) {
  * @param img une image binaire (0/1)
  **/
 void affichePBM(ImageNB img) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction affichePBM non implantée ligne 45");
+
+    for(int i=0;i<img.size();i++){
+        for(int j=0;j<img[i].size();j++){
+            cout<<img[i][j]<<" ";
+        }
+       cout<< endl;
+    }
+    
 }
 
 /// BEGIN inversePBM
@@ -52,8 +99,14 @@ void affichePBM(ImageNB img) {
  * @return l'image où le blanc et le noir ont été inversés
  **/
 ImageNB inversePBM(ImageNB img) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction inversePBM non implantée ligne 56");
+     for(int i=0;i<img.size();i++){
+        for(int j=0;j<img[i].size();j++){
+            img[i][j] = 1 - img[i][j];
+        }
+       
+    }
+    return img;
+    
 }
 
 void testLirePBM(){
@@ -67,8 +120,6 @@ void testLirePBM(){
 int main(){
     testLirePBM();
 
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("code non implanté ligne 71");
 
     return 0;
 }
