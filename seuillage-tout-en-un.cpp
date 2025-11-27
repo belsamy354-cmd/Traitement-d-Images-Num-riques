@@ -39,9 +39,42 @@ ImageGris imgGrisRenorm = {
  * @param img une image en teintes de gris
  * @return une image en teintes de gris de l'intensite de img
  **/
+ImageGris intensiteH(ImageGris img) {
+    ImageGris res(img.size(), vector<double>(img[0].size(), 0));
+   for(int i =1;i<img.size()-1;i++){
+       for(int j=1;j<img[i].size()-1;j++){
+          res[i][j]= img[i-1][j-1] + 2*img[i][j-1] + img[i+1][j-1]
+- img[i-1][j+1] - 2*img[i][j+1] - img[i+1][j+1];
+       }
+       
+   }
+    return res;
+}
+ImageGris intensiteV(ImageGris img) {
+    ImageGris res(img.size(), vector<double>(img[0].size(), 0));
+    for(int i =1;i<img.size()-1;i++){
+       for(int j=1;j<img[i].size()-1;j++){
+          res[i][j]=img[i-1][j-1] + 2*img[i-1][j] + img[i-1][j+1]
+- img[i+1][j-1] - 2*img[i+1][j] - img[i+1][j+1];
+       }
+       
+   }
+    return res;
+}
+
 ImageGris intensite(ImageGris img) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction intensite non implantée ligne 44");
+   int height=img.size();
+    int width=img[0].size();
+    ImageGris H=intensiteH(img);
+    ImageGris V=intensiteV(img);
+    ImageGris res(height, vector<double>(width, 0));
+    for(int i =1;i<img.size()-1;i++){
+       for(int j=1;j<img[i].size()-1;j++){
+          res[i][j]=sqrt(H[i][j]*H[i][j]+V[i][j]*V[i][j]);
+       }
+       
+   }
+    return res;
 }
 
 
@@ -50,8 +83,46 @@ ImageGris intensite(ImageGris img) {
  * @return une image en teintes de gris
  **/
 ImageGris lirePGM(string source) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction lirePGM non implantée ligne 54");
+       ImageGris img;
+    ifstream pgm;
+    pgm.open(source);
+    while (pgm.peek() == '#') {  // peek() regarde le prochain caractère
+    string ligne;
+    getline(pgm, ligne);     // lit et ignore la ligne entière
+}
+    if (not pgm)
+        throw runtime_error("Fichier non trouve: "+source);
+    string type;
+    int width;
+    int height;
+    int valeur_max;
+    int k;
+    pgm>>type;
+    pgm>>width;
+    pgm>>height;
+    pgm>>valeur_max;
+
+    if(type!="P2")
+         throw runtime_error("Fichier n' est pas de type pgm: "+source);
+        
+       
+        
+    
+    img.resize(height);
+    for(int i=0;i<height;i++){
+        for(int j=0;j<width;j++){
+            if(!(pgm>>k)){
+                throw runtime_error("impossible de lire "+source);
+            }
+            if (k < 0 || k > valeur_max)
+                throw runtime_error("Valeur de pixel invalide à " + to_string(i) + "," +to_string(j) + " dans " + source);
+                    
+            img[i].push_back(((int)k));
+        }
+    }
+     pgm.close();   
+    return img;
+        
 }
 
 
@@ -61,8 +132,18 @@ ImageGris lirePGM(string source) {
  * @param cible le nom d'un fichier PGM
  **/
 void ecrirePGM(ImageGris img, string cible) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction ecrirePGM non implantée ligne 65");
+  ofstream flux;
+    flux.open(cible);
+    flux<<"P2"<<endl;
+    flux<<img[0].size()<<" "<<img.size()<<endl;
+    flux<<255<<endl;
+    for(int i=0;i<img.size();i++){
+        for(int j=0;j<img[i].size();j++){
+            flux<<((int)img[i][j])<<" ";
+        }
+        flux<<endl;
+    }
+    flux.close();
 }
 
 /** Teste si deux images en teintes de gris sont égales modulo imprécision numérique
@@ -100,8 +181,28 @@ bool ImageGrisEgal(ImageGris a, ImageGris b, float precision) {
  * @return une image en teintes de gris
  **/
 ImageGris renormalise(ImageGris img) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction renormalise non implantée ligne 104");
+    int pixel_max=0;
+    for (int y = 0; y < img.size(); y++) {
+        for (int x = 0; x < img[y].size(); x++) {
+            if (img[y][x] > pixel_max) {
+                pixel_max = img[y][x];
+            }
+        }
+    }
+
+   
+    if (pixel_max == 0) {
+        return img; //image noir
+    }
+
+    
+    for (int y = 0; y < img.size(); y++) {
+        for (int x = 0; x < img[y].size(); x++) {
+            img[y][x] = (img[y][x] * 255) / pixel_max;
+        }
+    }
+
+    return img;
 }
 
 void renormaliseTest() {
@@ -126,9 +227,17 @@ void renormaliseTest() {
  *  - du noir  si teinte > seuil
  **/
 ImageGris seuillage(ImageGris img, int seuil) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction seuillage non implantée ligne 130");
+ for (int y = 0; y < img.size(); y++) {
+    for (int x = 0; x < img[y].size(); x++) {
+
+       if (img[y][x] < seuil)
+          img[y][x] = 255;  // pixels faibles → blanc
+    else
+            img[y][x] = 0; 
 }
+ 
+}
+return img;}
 
 /// BEGIN doubleSeuillage
 
@@ -141,8 +250,30 @@ ImageGris seuillage(ImageGris img, int seuil) {
  *  -sinon pixel blanc
  **/
 ImageGris doubleSeuillage(ImageGris imgIntensite, ImageGris imgContour, int seuil) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction doubleSeuillage non implantée ligne 145");
+    
+    int hauteur=imgIntensite.size();
+    int largeur=imgIntensite[0].size();
+
+    ImageGris imgResult(hauteur,vector<double>(largeur, 255));
+     bool voisinZero=false;
+    for(int y=0;y<hauteur;y++){
+        for(int x=0;x<largeur;x++){
+            if(imgIntensite[y][x]>=seuil){
+
+                if (y > 0 && imgContour[y-1][x] == 0) voisinZero = true;      
+                if (y < hauteur-1 && imgContour[y+1][x] == 0) voisinZero = true; 
+                if (x > 0 && imgContour[y][x-1] == 0) voisinZero = true;      
+                if (x < largeur-1 && imgContour[y][x+1] == 0) voisinZero = true;
+                
+            }
+
+            if (voisinZero) {
+                    imgResult[y][x] = 0;
+                }
+            
+        }
+    }
+    return imgResult;
 }
 
 /// BEGIN doubleSeuillageIteratif
@@ -155,9 +286,42 @@ ImageGris doubleSeuillage(ImageGris imgIntensite, ImageGris imgContour, int seui
  * @return le double seuillage de img
  **/
 ImageGris doubleSeuillage(ImageGris imgIntensite, int seuilFort, int seuilFaible, int nbAmeliorations) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction doubleSeuillage non implantée ligne 159");
-}
+    int hauteur=imgIntensite.size();
+    int largeur=imgIntensite[0].size();
+    ImageGris imgResult(hauteur,vector<double>(largeur, 255));
+
+    for(int y=0;y<hauteur;y++){
+        for(int x=0;x<largeur;x++){
+            if(imgIntensite[y][x]>seuilFort){
+                imgResult[y][x]=0;
+            }
+        }
+    }
+
+    
+    for(int k = 0; k < nbAmeliorations; k++){
+        ImageGris imgTemp = imgResult; // copie pour mise à jour
+    for(int i=0;i<hauteur;i++){
+        for(int j=0;j<largeur;j++){
+        if(imgIntensite[i][j]>seuilFaible && imgTemp[i][j]!=0){
+            bool voisinZero = false;
+                    if (i > 0 && imgResult[i-1][j] == 0) voisinZero = true;//il est proche du pixel fort selectionne avant 
+                    if (i < hauteur-1 && imgResult[i+1][j] == 0) voisinZero = true;
+                    if (j > 0 && imgResult[i][j-1] == 0) voisinZero = true;
+                    if (j < largeur-1 && imgResult[i][j+1] == 0) voisinZero = true;
+
+                    if (voisinZero) {
+                        imgTemp[i][j] = 0; 
+                    }
+            
+        }
+    }
+    }
+       imgResult=imgTemp;
+    
+    }
+
+    return imgResult;}
 
 
 void seuillageTest() {
@@ -193,8 +357,7 @@ void seuillageTest() {
     cout << "\tProposer des seuils pour Embryos.512.pgm et House.256.pgm" << endl;
 
 
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("code non implanté ligne 197");
+ 
 
 }
 
@@ -215,12 +378,22 @@ void doubleSeuillageIteratifTest() {
 
 
 int main(){
-    // Ajouter les appels aux fonctions de test nécessaire
+   renormaliseTest();
 
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("code non implanté ligne 220");
+    // Tester seuillage
+    seuillageTest();
 
+    // Tester double seuillage
+    doubleSeuillageTest();
+
+    // Tester double seuillage iteratif
+    doubleSeuillageIteratifTest();
+
+    cout << "Tous les tests terminés." << endl;
 
     return 0;
+
+
+  
 }
 
