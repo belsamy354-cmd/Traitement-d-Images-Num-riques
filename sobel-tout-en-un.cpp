@@ -168,7 +168,38 @@ ImageGris intensiteV(ImageGris img) {
    }
     return res;
 }
-
+///ici on va faire lissage pour l image avant appliquer le filtre sobel
+ImageGris lissage(ImageGris img){
+    int hauteur=img.size();
+    int largeur=img[0].size();
+     ImageGris imgTemp=img;
+    for(int y=0;y<hauteur-1;y++){
+        for(int x=0;x<largeur-1;x++){
+            double somme=0;
+            int count=0;
+            // ici pour parcourir les pixels voisins de chaque pixel
+            for(int dy=-1;dy<=1;dy++){
+                for(int dx=-1;dx<=1;dx++){
+                    int ny = y + dy;  
+                    int nx = x + dx;
+                    
+                    // verifier si il existe des pixels voisins de chaque pixel(surtout pour les pixels de bordure)
+                    if (ny >= 0 && ny < hauteur && nx >= 0 && nx < largeur) {
+                        somme += img[ny][nx];
+                        counte++;
+                    }
+                }
+            }
+             imgTemp[y][x] = somme / compte;
+                }
+                
+            }
+       
+           // imgTemp[y][x]=(img[y-1][x]+img[y+1][x]+img[y][x+1]+img[y][x-1]+img[y-1][x-1]+img[y+1][x+1]+img[y-1][x+1]+img[y+1][x-1])/8
+        
+    
+    return imgTemp;
+}
 
 /// BEGIN intensiteHV
 
