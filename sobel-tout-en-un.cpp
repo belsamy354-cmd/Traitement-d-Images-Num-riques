@@ -185,6 +185,7 @@ ImageGris lissage(ImageGris img){
                     
                     // verifier si il existe des pixels voisins de chaque pixel(surtout pour les pixels de bordure)
                     if (ny >= 0 && ny < hauteur && nx >= 0 && nx < largeur) {
+                 // imgTemp[y][x]=(img[y-1][x]+img[y+1][x]+img[y][x+1]+img[y][x-1]+img[y-1][x-1]+img[y+1][x+1]+img[y-1][x+1]+img[y+1][x-1])/8
                         somme += img[ny][nx];
                         counte++;
                     }
@@ -195,7 +196,7 @@ ImageGris lissage(ImageGris img){
                 
             }
        
-           // imgTemp[y][x]=(img[y-1][x]+img[y+1][x]+img[y][x+1]+img[y][x-1]+img[y-1][x-1]+img[y+1][x+1]+img[y-1][x+1]+img[y+1][x-1])/8
+           
         
     
     return imgTemp;
