@@ -8,7 +8,8 @@
 using namespace std;
 
 
-// Ecrire votre code ici
+typedef vector<vector<double> > ImageGris;
+typedef vector<vector<int> > ImageNB;
 
 
 /** Structure de donnees pour representer un pixel en couleur **/

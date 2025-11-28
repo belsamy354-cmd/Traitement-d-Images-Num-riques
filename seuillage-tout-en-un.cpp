@@ -286,42 +286,20 @@ ImageGris doubleSeuillage(ImageGris imgIntensite, ImageGris imgContour, int seui
  * @return le double seuillage de img
  **/
 ImageGris doubleSeuillage(ImageGris imgIntensite, int seuilFort, int seuilFaible, int nbAmeliorations) {
-    int hauteur=imgIntensite.size();
-    int largeur=imgIntensite[0].size();
-    ImageGris imgResult(hauteur,vector<double>(largeur, 255));
+    ImageGris imgContour = seuillage(imgIntensite,seuilFort);
 
-    for(int y=0;y<hauteur;y++){
-        for(int x=0;x<largeur;x++){
-            if(imgIntensite[y][x]>seuilFort){
-                imgResult[y][x]=0;
-            }
-        }
+for (int i = 0; i < nbAmeliorations; i++)
+    {
+        // Seuillage faible
+ ImageGris imgFaible = seuillage(imgIntensite, seuilFaible);
+
+        // etendre le contour avec la première fonction doubleSeuillage
+        imgContour = doubleSeuillage(imgFaible, imgContour, seuilFaible);
     }
 
-    
-    for(int k = 0; k < nbAmeliorations; k++){
-        ImageGris imgTemp = imgResult; // copie pour mise à jour
-    for(int i=0;i<hauteur;i++){
-        for(int j=0;j<largeur;j++){
-        if(imgIntensite[i][j]>seuilFaible && imgTemp[i][j]!=0){
-            bool voisinZero = false;
-                    if (i > 0 && imgResult[i-1][j] == 0) voisinZero = true;//il est proche du pixel fort selectionne avant 
-                    if (i < hauteur-1 && imgResult[i+1][j] == 0) voisinZero = true;
-                    if (j > 0 && imgResult[i][j-1] == 0) voisinZero = true;
-                    if (j < largeur-1 && imgResult[i][j+1] == 0) voisinZero = true;
+    return imgContour;
 
-                    if (voisinZero) {
-                        imgTemp[i][j] = 0; 
-                    }
-            
-        }
     }
-    }
-       imgResult=imgTemp;
-    
-    }
-
-    return imgResult;}
 
 
 void seuillageTest() {

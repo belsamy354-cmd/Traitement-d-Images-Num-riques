@@ -6,17 +6,40 @@
 #include "sobel.hpp"
 
 ImageGris intensiteH(ImageGris img) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction intensiteH non implantée ligne 10");
+      ImageGris res(img.size(), vector<double>(img[0].size(), 0));
+   for(int i =1;i<img.size()-1;i++){
+       for(int j=1;j<img[i].size()-1;j++){
+          res[i][j]= img[i-1][j-1] + 2*img[i][j-1] + img[i+1][j-1]
+- img[i-1][j+1] - 2*img[i][j+1] - img[i+1][j+1];
+       }
+       
+   }
+    return res;
 }
 
 ImageGris intensiteV(ImageGris img) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction intensiteV non implantée ligne 15");
+     ImageGris res(img.size(), vector<double>(img[0].size(), 0));
+    for(int i =1;i<img.size()-1;i++){
+       for(int j=1;j<img[i].size()-1;j++){
+          res[i][j]=img[i-1][j-1] + 2*img[i-1][j] + img[i-1][j+1]
+- img[i+1][j-1] - 2*img[i+1][j] - img[i+1][j+1];
+       }
+       
+   }
+    return res;
 }
 
 ImageGris intensite(ImageGris img) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction intensite non implantée ligne 20");
-}
+    int height=img.size();
+    int width=img[0].size();
+    ImageGris H=intensiteH(img);
+    ImageGris V=intensiteV(img);
+    ImageGris res(height, vector<double>(width, 0));
+    for(int i =1;i<img.size()-1;i++){
+       for(int j=1;j<img[i].size()-1;j++){
+          res[i][j]=sqrt(H[i][j]*H[i][j]+V[i][j]*V[i][j]);
+       }
+       
+   }
+    return res;}
 

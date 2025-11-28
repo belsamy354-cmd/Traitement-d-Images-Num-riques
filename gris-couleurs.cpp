@@ -5,12 +5,35 @@
 #include "gris-couleurs.hpp"
 
 ImageGris CouleurAuGris( Image img ) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction CouleurAuGris non implantée ligne 9");
+      int hauteur = img.size();
+    int largeur = img[0].size();
+
+    ImageGris gris(hauteur, vector<double>(largeur,0));
+
+    for (int y = 0; y < hauteur; y++) {
+        for (int x = 0; x < largeur; x++) {
+            Couleur c = img[y][x];
+            gris[y][x] = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+        }
+    }
+
+    return gris;
 }
 
 Image GrisACouleur( ImageGris img ) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction GrisACouleur non implantée ligne 14");
+    int hauteur = img.size();
+    int largeur = img[0].size();
+
+    ImageGris couleur(hauteur, vector<double>(largeur,0));
+
+    for (int y = 0; y < hauteur; y++) {
+        for (int x = 0; x < largeur; x++) {
+           double g = img[y][x];  
+
+            couleur[y][x] = { g, g, g };
+        }
+    }
+
+    return couleur;
 }
 
