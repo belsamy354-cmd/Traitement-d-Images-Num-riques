@@ -32,7 +32,7 @@ Image lirePPM(string source) {
     img.resize(height);
     for(int i=0;i<height;i++){
         for(int j=0;j<width;j++){
-            if(!(pgm>>k)){
+            if(!(ppm>>k)){
                 throw runtime_error("impossible de lire "+source);
             }
             if (k < 0 || k > valeur_max)
@@ -49,7 +49,7 @@ Image lirePPM(string source) {
 void ecrirePPM(Image img, string cible) {
      ofstream flux;
     flux.open(cible);
-    flux<<"P2"<<endl;
+    flux<<"P3"<<endl;
     flux<<img[0].size()<<" "<<img.size()<<endl;
     flux<<255<<endl;
     for(int i=0;i<img.size();i++){

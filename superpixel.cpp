@@ -157,8 +157,22 @@ EnsemblePoints superPixels(Image img,double lambda, int mu, int nbAmeliorations)
 }
 
 Image superPixel(Image img, double lambda, int mu, int nbAmeliorations) {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction superPixel non implantée ligne 84");
+  EnsemblePoints C= superPixels(img,lambda,mu,nbAmeliorations);
+    int hauteur = img.size();
+    int largeur = img[0].size();
+    Image imgResult = img;
+
+    for(int i=0;i<hauteur;i++){
+        for(int j=0;j<largeur;j++){
+            Points p={i,j,img[i][j].r,img[i][j].g,img[i][j].b};//on construit le point qui correspond a chaque pixel de l image
+           int k= plusProcheVoisin(p,C);//renvoie l indice du pivot qui correspond au point associe au pixel de l image
+            imgResult[i][j].r=C[k][2].r/lambda;// le k c est l indice du pivot et 2 c est l indice de la couleur rouge[ c[k]=(x,y,r,g,b)
+            imgResult[i][j].g=C[k][3].g/lambda;//meme chose
+            imgResult[i][j].b=C[k][4].b/lambda;
+            
+        }
+    }
+    return imgResult
 }
 
 

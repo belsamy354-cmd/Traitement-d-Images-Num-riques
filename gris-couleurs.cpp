@@ -24,16 +24,16 @@ Image GrisACouleur( ImageGris img ) {
     int hauteur = img.size();
     int largeur = img[0].size();
 
-    ImageGris couleur(hauteur, vector<double>(largeur,0));
+    Image img(hauteur, vector<Couleur>(largeur));
 
-    for (int y = 0; y < hauteur; y++) {
-        for (int x = 0; x < largeur; x++) {
-           double g = img[y][x];  
-
-            couleur[y][x] = { g, g, g };
+    for(int y = 0; y < hauteur; y++) {
+        for(int x = 0; x < largeur; x++) {
+            double c = gris[y][x];
+            img[y][x].r = c;
+            img[y][x].g = c;
+            img[y][x].b = c;
         }
     }
-
-    return couleur;
+    return img;   
 }
 
