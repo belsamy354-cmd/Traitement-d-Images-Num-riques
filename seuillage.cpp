@@ -33,44 +33,46 @@ ImageGris renormalise(ImageGris img) {
 }
 
 ImageGris seuillage(ImageGris img, int seuil) {
-    for (int y = 0; y < img.size(); y++) {
-    for (int x = 0; x < img[y].size(); x++) {
+     if (seuil < 0) seuil = 0;
+    if (seuil > 255) seuil = 255;
+for(int i=0;i<img.size();i++){
+for (int k=0;k<img[i].size();k++){
+     if(img[i][k]<seuil)
+            img[i][k]=255;
+        else {
+            img[i][k]=0;
+        }
+        
+        
+    }
+}
+    return img;
+}
 
-       if (img[y][x] < seuil)
-          img[y][x] = 255;  // pixels faibles → blanc
-    else
-            img[y][x] = 0; 
-}
- 
-}
-return img;
-    
-}
 
 ImageGris doubleSeuillage(ImageGris imgIntensite, ImageGris imgContour, int seuil) {
     int hauteur=imgIntensite.size();
     int largeur=imgIntensite[0].size();
 
     ImageGris imgResult(hauteur,vector<double>(largeur, 255));
-     bool voisinZero=false;
-    for(int y=0;y<hauteur;y++){
-        for(int x=0;x<largeur;x++){
-            if(imgIntensite[y][x]>=seuil){
+      for(int y = 0; y < hauteur; y++) {
+        for(int x = 0; x < largeur; x++) {
+            bool voisinZero = false; // réinitialisation ici
 
+            if(imgIntensite[y][x] >= seuil){
                 if (y > 0 && imgContour[y-1][x] == 0) voisinZero = true;      
                 if (y < hauteur-1 && imgContour[y+1][x] == 0) voisinZero = true; 
                 if (x > 0 && imgContour[y][x-1] == 0) voisinZero = true;      
                 if (x < largeur-1 && imgContour[y][x+1] == 0) voisinZero = true;
-                
             }
 
             if (voisinZero) {
-                    imgResult[y][x] = 0;
-                }
-            
+                imgResult[y][x] = 0; // pixel noir si voisin sélectionné
+            }
         }
     }
-    return imgResult;
+
+    return imgResult
 }
 
 ImageGris doubleSeuillage(ImageGris imgIntensite, int seuilFort, int seuilFaible, int nbAmeliorations) {

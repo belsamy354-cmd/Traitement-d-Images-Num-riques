@@ -7,7 +7,7 @@
 
 double distancePoints(Point p, Point c) {
     double somme=0.0;
-    //comme les points sont des vecteurs alors chaque point a des cordonne n et on suppose que tous les points ont la meme taille c est a dire le meme nombre de cordonne
+    //comme les points sont des vecteurs alors chaque point a des cordonne n et on suppose que tous les points ont la meme taille c est a dire le meme nombre de cocrdonne
     for(int i=0;i<p.size();i++){
         somme+=pow(p[i] - c[i], 2);
     }

@@ -195,12 +195,26 @@ im.resize((256*im.width // im.height, 256))  # affiche l'image avec une taille d
 
 ```{code-cell} ipython3
 %%bash --login
-make seuillage-test
+clang++ seuillage-tout-en-un.cpp -o seuillage-tout-en-un
 ```
 
 ```{code-cell} ipython3
 %%bash --login
-./seuillage-test
+./seuillage-tout-en-un
+```
+
+```{code-cell} ipython3
+# affichage de l'image crée
+from open_ppm import open_ppm                # importe la commande open_ppm fournie
+im = open_ppm("seuillage/Billes.256.pgm")       # charge l'image
+im.resize((512, 512))  
+```
+
+```{code-cell} ipython3
+# affichage de l'image crée
+from open_ppm import open_ppm                # importe la commande open_ppm fournie
+im = open_ppm("seuillage/Willis.512.pgm")       # charge l'image
+im.resize((512, 512))  
 ```
 
 ### Partie 4

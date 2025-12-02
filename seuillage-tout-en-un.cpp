@@ -227,17 +227,21 @@ void renormaliseTest() {
  *  - du noir  si teinte > seuil
  **/
 ImageGris seuillage(ImageGris img, int seuil) {
- for (int y = 0; y < img.size(); y++) {
-    for (int x = 0; x < img[y].size(); x++) {
-
-       if (img[y][x] < seuil)
-          img[y][x] = 255;  // pixels faibles → blanc
-    else
-            img[y][x] = 0; 
+     if (seuil < 0) seuil = 0;
+    if (seuil > 255) seuil = 255;
+for(int i=0;i<img.size();i++){
+for (int k=0;k<img[i].size();k++){
+     if(img[i][k]<seuil)
+            img[i][k]=255;
+        else {
+            img[i][k]=0;
+        }
+        
+        
+    }
 }
- 
+    return img;
 }
-return img;}
 
 /// BEGIN doubleSeuillage
 
@@ -250,30 +254,23 @@ return img;}
  *  -sinon pixel blanc
  **/
 ImageGris doubleSeuillage(ImageGris imgIntensite, ImageGris imgContour, int seuil) {
+    //si dans la matrice de imgContour on a 0 pixel selectionne et si c 255 pixel non selectionne
     
-    int hauteur=imgIntensite.size();
-    int largeur=imgIntensite[0].size();
+    ImageGris out = imgContour;//creation d'un copie 
+   if (seuil < 0) seuil = 0;
+    if (seuil > 255) seuil = 255;
+    for(int i=0;i<imgIntensite.size();i++){
+    for(int j=0;j<imgIntensite[i].size();j++){
+        if (imgIntensite[i][j]<seuil)
+                 out[i][j]=255;
+  else{
+      if((i>0 && imgContour[i-1][j]==0)||(i<imgIntensite.size()-1 && imgContour[i+1][j]==0)|| (j>0 && imgContour[i][j-1]==0)||(j<imgContour[0].size()-1 && imgContour[i][j+1]==0)||(imgContour[i][j]==0))
+          out[i][j]=0;
+  }
 
-    ImageGris imgResult(hauteur,vector<double>(largeur, 255));
-     bool voisinZero=false;
-    for(int y=0;y<hauteur;y++){
-        for(int x=0;x<largeur;x++){
-            if(imgIntensite[y][x]>=seuil){
-
-                if (y > 0 && imgContour[y-1][x] == 0) voisinZero = true;      
-                if (y < hauteur-1 && imgContour[y+1][x] == 0) voisinZero = true; 
-                if (x > 0 && imgContour[y][x-1] == 0) voisinZero = true;      
-                if (x < largeur-1 && imgContour[y][x+1] == 0) voisinZero = true;
-                
-            }
-
-            if (voisinZero) {
-                    imgResult[y][x] = 0;
-                }
-            
-        }
     }
-    return imgResult;
+    }
+        return out;
 }
 
 /// BEGIN doubleSeuillageIteratif
@@ -286,20 +283,20 @@ ImageGris doubleSeuillage(ImageGris imgIntensite, ImageGris imgContour, int seui
  * @return le double seuillage de img
  **/
 ImageGris doubleSeuillage(ImageGris imgIntensite, int seuilFort, int seuilFaible, int nbAmeliorations) {
-    ImageGris imgContour = seuillage(imgIntensite,seuilFort);
+  ImageGris imgContour = seuillage(imgIntensite, seuilFort);
 
-for (int i = 0; i < nbAmeliorations; i++)
-    {
-        // Seuillage faible
- ImageGris imgFaible = seuillage(imgIntensite, seuilFaible);
-
-        // etendre le contour avec la première fonction doubleSeuillage
-        imgContour = doubleSeuillage(imgFaible, imgContour, seuilFaible);
+    // propager le contour avec le seuilFaible nbAmeliorations fois
+    for (int i = 0; i < nbAmeliorations; i++) {
+        imgContour = doubleSeuillage(imgIntensite, imgContour, seuilFaible);
     }
 
     return imgContour;
+    
+}
 
-    }
+
+
+    
 
 
 void seuillageTest() {
