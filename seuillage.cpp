@@ -72,7 +72,7 @@ ImageGris doubleSeuillage(ImageGris imgIntensite, ImageGris imgContour, int seui
         }
     }
 
-    return imgResult
+    return imgResult;
 }
 
 ImageGris doubleSeuillage(ImageGris imgIntensite, int seuilFort, int seuilFaible, int nbAmeliorations) {
