@@ -9,55 +9,94 @@
 #include "image.hpp"
 #include "ppm.hpp"
 
+#include <fstream>
+#include <sstream>
+#include <vector>
+#include <stdexcept>
+using namespace std;
+
 Image lirePPM(string source) {
+
     ifstream ppm;
-    ImageGris img;
     ppm.open(source);
-     while (ppm.peek() == '#') {  // peek() regarde le prochain caractère
-    string ligne;
-    getline(ppm, ligne);     // lit et ignore la ligne entière
-}
-    if(!ppm)
-        throw runtime_error("Fichier non trouve: "+source);
+
+    if (!ppm)
+        throw runtime_error("Fichier non trouve: " + source);
 
     string type;
-    int hauteur;
-    int longeur;
-    int valeur_max;
-    int k;
-    ppm>>type>>hauteur>>longeur>>valeur_max;
-     if(type!="P3")
-          throw runtime_error("Fichier n' est pas de type ppm: "+source);
+    int height;
+    int width;
+    int MAX_VALUE;
 
-    img.resize(height);
-    for(int i=0;i<height;i++){
-        for(int j=0;j<width;j++){
-            if(!(ppm>>k)){
-                throw runtime_error("impossible de lire "+source);
-            }
-            if (k < 0 || k > valeur_max)
-                throw runtime_error("Valeur de pixel invalide à " + to_string(i) + "," +to_string(j) + " dans " + source);
-                    
-            img[i].push_back(((int)k));
+    // Lecture du type doit etre en prmiere position 
+    ppm >> type;
+
+    // Sauter les commentaires eventuels
+    while (ppm.peek() == '#') {    
+        string ligne;
+        getline(ppm, ligne);  // ignore la ligne
+    }
+
+    // le lecture de la dimension 
+    ppm >> height;
+    ppm >> width;
+    ppm >> MAX_VALUE;
+
+    // Verifier le type PPM
+    if (type != "P3")
+        throw runtime_error("Fichier n'est pas de type P3: " + source);
+
+    //declaration using la methode du cours 
+    Image tableau_Color;//declaration
+    tableau_Color = Image(height);         // 
+
+    for (int k = 0; k < height; k++) {
+        tableau_Color[k] = vector<Couleur>(width);  // allocation des colonnes
+    }
+
+  
+    for (int i = 0; i < height; i++) {
+        for (int j = 0; j < width; j++) {
+
+            int r, g, b;
+            if (!(ppm >> r >> g >> b))
+                throw runtime_error("Impossible de lire les valeurs RGB dans " + source);
+
+            // Affectation dans la structure RED GREEM BLUE 
+            tableau_Color[i][j].r = r;
+            tableau_Color[i][j].g = g;
+            tableau_Color[i][j].b = b;
         }
     }
-     ppm.close();   
-    return img;
-        
+
+    ppm.close();
+    return tableau_Color;
 }
+  
+    
+
+
+
+    
+
+/**  Écrit une image dans un fichier PPM
+ * @param img une image
+ * @param cible le nom d'un fichier PPM
+ **/
 
 void ecrirePPM(Image img, string cible) {
-     ofstream flux;
-    flux.open(cible);
-    flux<<"P3"<<endl;
-    flux<<img[0].size()<<" "<<img.size()<<endl;
-    flux<<255<<endl;
+ ofstream ppm;
+    ppm.open(cible);
+    ppm<<"P3"<<endl;
+    ppm<<img.size()<<" "<<img[0].size()<<endl;
     for(int i=0;i<img.size();i++){
-        for(int j=0;j<img[i].size();j++){
-            flux<<((int)img[i][j])<<" ";
-        }
-        flux<<endl;
+    for(int j=0;j<img[i].size();j++){
+    ppm << (int)img[i][j].r << " "
+         << (int)img[i][j].g << " "
+        << (int)img[i][j].b << " ";
+}
+        ppm<<endl;
     }
-    flux.close();
+    ppm.close();
 }
 

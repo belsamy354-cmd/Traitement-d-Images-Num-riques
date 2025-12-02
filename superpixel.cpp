@@ -127,20 +127,20 @@ EnsemblePoints FAST_KMoyenne(EnsemblePoints P,EnsemblePoints C, int nbAmeliorati
 }
 
 EnsemblePoints pivotSuperPixel(Image img, double lambda, int mu) {
-    EmsemblePoints C;
+    EnsemblePoints C;
     for (int a = 0; a < img.size(); a ++){
        for (int b = 0; b < img[0].size(); b ++){
-           Points p;
-           int x=i*mu;
-           int y=j*mu;
+           Point p;
+           int x = min(a * mu, (int)img.size() - 1);       // sécurise x
+            int y = min(b * mu, (int)img[0].size() - 1); // pour rester dans la zone de l image
            p.push_back(x);
            p.push_back(y);
            p.push_back(lambda*img[x][y].r);
            p.push_back(lambda*img[x][y].g);
            p.push_back(lambda*img[x][y].b);// on travailleavec des points de D=5 p(x,y,r,g,b)
-           
+           C.push_back(p);
        }
-        `C.push_back(p):
+        
            }
 
     return C;
@@ -148,7 +148,8 @@ EnsemblePoints pivotSuperPixel(Image img, double lambda, int mu) {
 
 EnsemblePoints superPixels(Image img,double lambda, int mu, int nbAmeliorations) {
     EnsemblePoints C=pivotSuperPixel(img, lambda, mu);
-    EnsemblePoints P=pivotSuperPixel(img, 1, 1);//ici on initialise lambda et mu a 1 pour obtenir les points de chaque pixels de l image 
+    EnsemblePoints P=pivotSuperPixel(img, 1, 1);
+    //ici on initialise lambda et mu a 1 pour obtenir les points de chaque pixels de limage 
     EnsemblePoints K;
     
        return KMoyenne( P,C,nbAmeliorations);
@@ -161,18 +162,47 @@ Image superPixel(Image img, double lambda, int mu, int nbAmeliorations) {
     int hauteur = img.size();
     int largeur = img[0].size();
     Image imgResult = img;
+    vector<vector<int>> labels(hauteur, vector<int>(largeur));// qui contien les indice des pivots
 
     for(int i=0;i<hauteur;i++){
         for(int j=0;j<largeur;j++){
-            Points p={i,j,img[i][j].r,img[i][j].g,img[i][j].b};//on construit le point qui correspond a chaque pixel de l image
+            Point p={(double)i,(double)j,(double)img[i][j].r,(double)img[i][j].g,(double)img[i][j].b};//on construit le point qui correspond a chaque pixel de l image
            int k= plusProcheVoisin(p,C);//renvoie l indice du pivot qui correspond au point associe au pixel de l image
-            imgResult[i][j].r=C[k][2].r/lambda;// le k c est l indice du pivot et 2 c est l indice de la couleur rouge[ c[k]=(x,y,r,g,b)
-            imgResult[i][j].g=C[k][3].g/lambda;//meme chose
-            imgResult[i][j].b=C[k][4].b/lambda;
+            imgResult[i][j].r=C[k][2]/lambda;// le k c est l indice du pivot et 2 c est l indice de la couleur rouge[ c[k]=(x,y,r,g,b)
+            imgResult[i][j].g=C[k][3]/lambda;//meme chose
+            imgResult[i][j].b=C[k][4]/lambda;
             
         }
     }
-    return imgResult
+
+    //ici on ajoute la zone blue  a la frontiere de chaque super pixel
+    
+    for(int i=0;i<hauteur;i++){
+        for(int j=0;j<largeur;j++){
+            Point L = {(double)i,(double)j,
+                   (double)img[i][j].r,
+                   (double)img[i][j].g,
+                   (double)img[i][j].b};
+        labels[i][j] = plusProcheVoisin(L, C); // chaque indice du point du pixel est  associe a lindice du pivot
+        }}
+
+    for(int i=0;i<hauteur;i++)
+    for(int j=0;j<largeur;j++) {
+        bool estFrontiere = false;
+        int k = labels[i][j];
+        if(i>0 && labels[i-1][j]!=k) estFrontiere = true;
+        if(i<hauteur-1 && labels[i+1][j]!=k) estFrontiere = true;
+        if(j>0 && labels[i][j-1]!=k) estFrontiere = true;
+        if(j<largeur-1 && labels[i][j+1]!=k) estFrontiere = true;
+
+        if(estFrontiere) {
+            imgResult[i][j].r = 0;
+            imgResult[i][j].g = 0;
+            imgResult[i][j].b = 255;
+        }
+    }
+
+    return imgResult;
 }
 
 
