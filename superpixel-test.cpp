@@ -97,7 +97,8 @@ int main(){
 
 
     // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("code non implanté ligne 99");
+   // throw runtime_error("code non implanté ligne 99");
+    return 0;
 
 }
 

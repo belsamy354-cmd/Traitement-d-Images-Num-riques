@@ -193,6 +193,16 @@ im = open_ppm("sobel/Embryos.512.pgm")        # charge l'image
 im.resize((256*im.width // im.height, 256))  # affiche l'image avec une taille donnée
 ```
 
+```{code-cell} ipython3
+%%bash --login
+make seuillage-test
+```
+
+```{code-cell} ipython3
+%%bash --login
+./seuillage-test
+```
+
 ### Partie 4
 
 ```{code-cell} ipython3
@@ -222,13 +232,78 @@ im.resize((100, 68))                         # affiche l'image avec une taille d
 
 *A compléter*
 
-+++
+```{code-cell} ipython3
+%%bash --login
+make gris-couleurs-test
+```
+
+```{code-cell} ipython3
+%%bash --login
+./gris-couleurs-test
+```
+
+```{code-cell} ipython3
+# affichage de l'image crée
+from open_ppm import open_ppm                # importe la commande open_ppm fournie
+im = open_ppm("gris-couleurs/Baboon.512.pgm")       # charge l'image
+im.resize((100, 68))    
+```
+
+```{code-cell} ipython3
+# affichage de l'image crée
+from open_ppm import open_ppm                # importe la commande open_ppm fournie
+im = open_ppm("gris-couleurs/Embryos.512.pgm")       # charge l'image
+im.resize((100, 68))    
+```
+
+```{code-cell} ipython3
+# affichage de l'image crée
+from open_ppm import open_ppm                # importe la commande open_ppm fournie
+im = open_ppm("gris-couleurs/House.256.pgm")       # charge l'image
+im.resize((100, 68))    
+```
+
+```{code-cell} ipython3
+# affichage de l'image crée
+from open_ppm import open_ppm                # importe la commande open_ppm fournie
+im = open_ppm("gris-couleurs/Billes.256.pgm")       # charge l'image
+im.resize((100, 68))    
+```
 
 ### Partie 6
 
 *A compléter*
 
-+++
+```{code-cell} ipython3
+%%bash --login
+make superpixel-test
+```
+
+```{code-cell} ipython3
+%%bash --login
+./superpixel-test
+```
+
+```{code-cell} ipython3
+# affichage de l'image crée
+from open_ppm import open_ppm                # importe la commande open_ppm fournie
+im = open_ppm("superpixel/Willis.512.ppm")       # charge l'image
+im.resize((100, 68))    
+```
+
+```{code-cell} ipython3
+# affichage de l'image crée
+from open_ppm import open_ppm                # importe la commande open_ppm fournie
+im = open_ppm("superpixel/Baboon.512.ppm")       # charge l'image
+im.resize((100, 68))    
+```
+
+```{code-cell} ipython3
+# affichage de l'image crée
+from open_ppm import open_ppm                # importe la commande open_ppm fournie
+im = open_ppm("superpixel/Billes.256.ppm")       # charge l'image
+im.resize((100, 68))    
+```
 
 ## Organisation du travail
 
@@ -245,3 +320,7 @@ de vos enseigants), précisez le.*
 *Décrire en quelques phrases les difficultés rencontrées, ce que vous
 avez appris à l'occasion du projet, le cas échéant comment vous vous y
 prendriez si vous aviez à le refaire.*
+
+```{code-cell} ipython3
+
+```

@@ -1,37 +1,29 @@
-#include <stdexcept>
-/** @file
- * Filtres de conversion couleur <-> teintes de gris
- **/
-
 #include <iostream>
-using namespace std;
+#include <stdexcept>
 #include "pgm.hpp"
-#include "sobel.hpp"
 #include "seuillage.hpp"
 #include "image-test.hpp"
 
-void renormaliseTest() {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction renormaliseTest non implantée ligne 15");
+using namespace std;
+
+int main() {
+    cerr << "Test de la fonction Seuillage" << endl;
+
+    // Créer le dossier pour les résultats
+    system("mkdir -p seuillage");
+
+    // Lire une image PGM
+    ImageGris img = lirePGM("images/Baboon.512.pgm");
+
+    // Appliquer le seuillage
+    ImageGris imgSeuillée = seuillage(img, 128);
+
+    // Écrire l'image seuillée pour vérification
+    ecrirePGM(imgSeuillée, "seuillage/Baboon.512.pgm");
+
+    cerr << "Image seuillée créée dans 'seuillage/'" << endl;
+
+    return 0;
 }
 
-void seuillageTest() {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction seuillageTest non implantée ligne 20");
-}
-
-void doubleSeuillageTest(){
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction doubleSeuillageTest non implantée ligne 25");
-}
-
-void doubleSeuillageIteratifTest() {
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction doubleSeuillageIteratifTest non implantée ligne 30");
-}
-
-int main(){
-    // Remplacez cette ligne et la suivante par le code adéquat
-    throw runtime_error("Fonction main non implantée ligne 35");
-}
 

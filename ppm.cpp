@@ -38,8 +38,8 @@ Image lirePPM(string source) {
     }
 
     // le lecture de la dimension 
-    ppm >> height;
     ppm >> width;
+    ppm >> height;
     ppm >> MAX_VALUE;
 
     // Verifier le type PPM
@@ -85,18 +85,19 @@ Image lirePPM(string source) {
  **/
 
 void ecrirePPM(Image img, string cible) {
- ofstream ppm;
-    ppm.open(cible);
-    ppm<<"P3"<<endl;
-    ppm<<img.size()<<" "<<img[0].size()<<endl;
-    for(int i=0;i<img.size();i++){
-    for(int j=0;j<img[i].size();j++){
-    ppm << (int)img[i][j].r << " "
-         << (int)img[i][j].g << " "
-        << (int)img[i][j].b << " ";
-}
-        ppm<<endl;
+    ofstream ppm(cible);
+    ppm << "P3" << endl;
+    ppm << img[0].size() << " " << img.size() << endl;  // width height
+    ppm << 255 << endl; // valeur max standard
+
+    for(int i = 0; i < img.size(); i++){
+        for(int j = 0; j < img[i].size(); j++){
+            ppm << (int)img[i][j].r << " "
+                << (int)img[i][j].g << " "
+                << (int)img[i][j].b << "\n"; // <- un saut de ligne pour chaque pixel
+        }
     }
     ppm.close();
 }
+
 

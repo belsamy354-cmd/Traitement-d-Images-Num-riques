@@ -54,7 +54,7 @@ EnsemblePoints sousEnsemble(EnsemblePoints P,EnsemblePoints C,int k) {
         }
     }
     return resultat;
-}
+}        
 
 Point barycentre(EnsemblePoints Q) {
    if(Q.empty()) throw runtime_error("Ensemble des points est vide");
@@ -127,34 +127,34 @@ EnsemblePoints FAST_KMoyenne(EnsemblePoints P,EnsemblePoints C, int nbAmeliorati
 }
 
 EnsemblePoints pivotSuperPixel(Image img, double lambda, int mu) {
-    EnsemblePoints C;
-    for (int a = 0; a < img.size(); a ++){
-       for (int b = 0; b < img[0].size(); b ++){
-           Point p;
-           int x = min(a * mu, (int)img.size() - 1);       // sécurise x
-            int y = min(b * mu, (int)img[0].size() - 1); // pour rester dans la zone de l image
-           p.push_back(x);
-           p.push_back(y);
-           p.push_back(lambda*img[x][y].r);
-           p.push_back(lambda*img[x][y].g);
-           p.push_back(lambda*img[x][y].b);// on travailleavec des points de D=5 p(x,y,r,g,b)
-           C.push_back(p);
-       }
-        
-           }
+   EnsemblePoints C;
+   
+
+    for (int a = 0; a < img.size(); a += mu) {
+        for (int b = 0; b < img[0].size(); b += mu) {
+            Point p;
+            p.push_back(a);
+            p.push_back(b);
+            p.push_back(lambda * img[a][b].r);
+            p.push_back(lambda * img[a][b].g);
+            p.push_back(lambda * img[a][b].b);
+            C.push_back(p);
+        }
+    }
 
     return C;
+
+        
+        
 }
 
 EnsemblePoints superPixels(Image img,double lambda, int mu, int nbAmeliorations) {
-    EnsemblePoints C=pivotSuperPixel(img, lambda, mu);
+      EnsemblePoints C=pivotSuperPixel(img, lambda, mu);
     EnsemblePoints P=pivotSuperPixel(img, 1, 1);
     //ici on initialise lambda et mu a 1 pour obtenir les points de chaque pixels de limage 
     EnsemblePoints K;
     
        return KMoyenne( P,C,nbAmeliorations);
-        
-    
 }
 
 Image superPixel(Image img, double lambda, int mu, int nbAmeliorations) {
@@ -168,10 +168,9 @@ Image superPixel(Image img, double lambda, int mu, int nbAmeliorations) {
         for(int j=0;j<largeur;j++){
             Point p={(double)i,(double)j,(double)img[i][j].r,(double)img[i][j].g,(double)img[i][j].b};//on construit le point qui correspond a chaque pixel de l image
            int k= plusProcheVoisin(p,C);//renvoie l indice du pivot qui correspond au point associe au pixel de l image
-            imgResult[i][j].r=C[k][2]/lambda;// le k c est l indice du pivot et 2 c est l indice de la couleur rouge[ c[k]=(x,y,r,g,b)
-            imgResult[i][j].g=C[k][3]/lambda;//meme chose
-            imgResult[i][j].b=C[k][4]/lambda;
-            
+            imgResult[i][j].r = C[k][2];
+            imgResult[i][j].g=C[k][3];//meme chose
+            imgResult[i][j].b=C[k][4];
         }
     }
 
