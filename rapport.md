@@ -306,7 +306,6 @@ im.resize((512, 512))
 ```
 
 ```{code-cell} ipython3
-# affichage de l'image crée
 from open_ppm import open_ppm                # importe la commande open_ppm fournie
 im = open_ppm("superpixel/Baboon.512.ppm")       # charge l'image
 im.resize((512, 512))    

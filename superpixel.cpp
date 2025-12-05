@@ -154,7 +154,7 @@ EnsemblePoints superPixels(Image img,double lambda, int mu, int nbAmeliorations)
     //ici on initialise lambda et mu a 1 pour obtenir les points de chaque pixels de limage 
     EnsemblePoints K;
     
-       return KMoyenne( P,C,nbAmeliorations);
+       return FAST_KMoyenne( P,C,nbAmeliorations);
 }
 
 Image superPixel(Image img, double lambda, int mu, int nbAmeliorations) {
